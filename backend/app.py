@@ -144,3 +144,7 @@ if __name__ == "__main__":
     print("         Press CTRL+C to stop.\n")
 
     app.run(debug=FLASK_DEBUG, host="0.0.0.0", port=5000)
+app = create_app()
+
+if __name__ == "__main__":
+    app.run(debug=FLASK_DEBUG)
