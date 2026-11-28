@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BreatheSafe AI Assistant — Ask questions about air quality, winter smog, and family health precautions.">
+  <title>AI Assistant — BreatheSafe AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/chatbot.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="nav-brand">
+    <span class="logo-icon">🌿</span> BreatheSafe AI
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">🏠 Dashboard</a></li>
+    <li><a href="/chatbot" class="active">🤖 AI Chat</a></li>
+    <li><a href="/routine">📅 Routine</a></li>
+    <li><a href="/indoor-safety">🛡️ Indoor Safety</a></li>
+  </ul>
+  <div class="nav-aqi-badge">
+    <div class="nav-aqi-dot"></div>
+    <span class="nav-aqi-text">Live AQI</span>
+  </div>
+</nav>
+
+<div class="container page-content">
+  <div class="chat-header-bar">
+    <div>
+      <h1 style="font-size:1.6rem;font-weight:800;color:var(--accent);">🤖 BreatheSafe AI Assistant</h1>
+      <p style="color:var(--text-secondary);font-size:0.9rem;">Powered by Google Gemini — ask about AQI, winter smog, masks &amp; family safety.</p>
+    </div>
+    <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
+      <div class="chat-context-pill" id="chat-context-pill">
+        <span>🌍</span><span id="chat-context-text">No city AQI loaded yet</span>
+      </div>
+      <button type="button" id="clear-chat-btn" class="btn btn-danger btn-sm">🗑️ Clear Chat</button>
+    </div>
+  </div>
+
+  <div class="card chat-shell">
+    <div class="quick-prompts">
+      <button type="button" class="quick-prompt-btn" data-prompt="Is it safe for children to play outdoors right now?">👶 Kids outdoor safety?</button>
+      <button type="button" class="quick-prompt-btn" data-prompt="What does PM2.5 mean and why is it dangerous in winter smog?">🔬 Explain PM2.5</button>
+      <button type="button" class="quick-prompt-btn" data-prompt="How can we keep our home air clean without an expensive purifier?">🏠 Clean indoor air</button>
+      <button type="button" class="quick-prompt-btn" data-prompt="When should my family wear N95 masks?">😷 N95 mask guide</button>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+      <div class="loading-state"><div class="spinner"></div><p>Loading conversation...</p></div>
+    </div>
+
+    <form id="chat-form" class="chat-input-area">
+      <textarea id="chat-input" class="form-control" rows="1" placeholder="Ask about AQI, smog precautions, masks, or indoor air safety..." maxlength="2000"></textarea>
+      <button type="submit" id="send-btn" class="btn btn-primary">Send ➤</button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/chatbot.js"></script>
+</body>
+</html>

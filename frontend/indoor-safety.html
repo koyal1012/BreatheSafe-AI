@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BreatheSafe AI Indoor Safety — Pollution alerts, indoor air quality tips, and family safety guidelines.">
+  <title>Indoor Safety &amp; Alerts — BreatheSafe AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .aqi-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ai-advice-box {
+      background: rgba(52, 211, 153, 0.06);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      line-height: 1.75;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="nav-brand">
+    <span class="logo-icon">🌿</span> BreatheSafe AI
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">🏠 Dashboard</a></li>
+    <li><a href="/chatbot">🤖 AI Chat</a></li>
+    <li><a href="/routine">📅 Routine</a></li>
+    <li><a href="/indoor-safety" class="active">🛡️ Indoor Safety</a></li>
+  </ul>
+  <div class="nav-aqi-badge">
+    <div class="nav-aqi-dot"></div>
+    <span class="nav-aqi-text">Live AQI</span>
+  </div>
+</nav>
+
+<div class="container page-content">
+  <div style="margin-bottom:1.5rem;">
+    <h1 style="font-size:1.7rem;font-weight:800;color:var(--accent);">🛡️ Indoor Safety &amp; Pollution Alerts</h1>
+    <p style="color:var(--text-secondary);font-size:0.95rem;">
+      Actionable indoor air protection tips, pollution threshold warnings, and family-specific guidance.
+    </p>
+  </div>
+
+  <!-- CONTROLS CARD -->
+  <div class="card section">
+    <div class="grid-2" style="gap:1.25rem;align-items:end;">
+      <div>
+        <label class="form-label" for="indoor-aqi-input">Check Tips for AQI Level (0–500)</label>
+        <div class="search-bar">
+          <input type="number" id="indoor-aqi-input" class="form-control" min="0" max="500" value="175">
+          <button type="button" id="apply-aqi-btn" class="btn btn-primary">Update Tips</button>
+          <button type="button" id="ai-indoor-btn" class="btn btn-secondary">✨ AI Advice</button>
+        </div>
+        <div class="aqi-presets">
+          <button type="button" class="preset-btn" data-aqi="35">😊 Good (35)</button>
+          <button type="button" class="preset-btn" data-aqi="85">😐 Moderate (85)</button>
+          <button type="button" class="preset-btn" data-aqi="130">😷 Sensitive (130)</button>
+          <button type="button" class="preset-btn" data-aqi="185">🚨 Unhealthy (185)</button>
+          <button type="button" class="preset-btn" data-aqi="260">⚠️ Very Unhealthy (260)</button>
+          <button type="button" class="preset-btn" data-aqi="360">☠️ Hazardous (360)</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="form-label">Filter for Your Household</label>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <label class="checkbox-group"><input type="checkbox" id="filter-children"> <span>👶 Children</span></label>
+          <label class="checkbox-group"><input type="checkbox" id="filter-elderly"> <span>👴 Elderly</span></label>
+          <label class="checkbox-group"><input type="checkbox" id="filter-resp"> <span>🫁 Respiratory Sensitive</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POLLUTION ALERT BANNER -->
+  <div id="indoor-alert-banner" class="alert-banner high">Loading alert...</div>
+
+  <!-- OPTIONAL AI ADVICE PANEL -->
+  <div class="section" id="ai-advice-section" style="display:none;">
+    <div class="section-title">🤖 Gemini Personalized Indoor Action Plan</div>
+    <div id="ai-advice-container" class="ai-advice-box"></div>
+  </div>
+
+  <!-- FAMILY SAFETY RECOMMENDATIONS -->
+  <div class="section">
+    <div class="section-title">👨‍👩‍👧‍👦 Family Safety Recommendations</div>
+    <div id="family-tips-container" class="tips-grid"></div>
+  </div>
+
+  <!-- INDOOR IMPROVEMENT TIPS -->
+  <div class="section">
+    <div class="section-title">🏠 Indoor Air Quality Tips (<span id="tips-category-label">Unhealthy</span>)</div>
+    <div id="indoor-tips-container" class="tips-grid">
+      <div class="loading-state"><div class="spinner"></div><p>Loading indoor recommendations...</p></div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/alerts.js"></script>
+</body>
+</html>

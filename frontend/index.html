@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BreatheSafe AI — Live air quality dashboard for urban families. Check AQI, pollutant levels, and get safety recommendations.">
+  <title>BreatheSafe AI — Urban Air Quality Assistant</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="nav-brand">
+    <span class="logo-icon">🌿</span> BreatheSafe AI
+  </a>
+  <ul class="nav-links">
+    <li><a href="/" class="active">🏠 Dashboard</a></li>
+    <li><a href="/chatbot">🤖 AI Chat</a></li>
+    <li><a href="/routine">📅 Routine</a></li>
+    <li><a href="/indoor-safety">🛡️ Indoor Safety</a></li>
+  </ul>
+  <div class="nav-aqi-badge">
+    <div class="nav-aqi-dot"></div>
+    <span class="nav-aqi-text">Live AQI</span>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="container">
+    <h1 class="hero-title">🌿 BreatheSafe AI</h1>
+    <p class="hero-subtitle">Urban air quality assistant helping families stay safe during severe winter smog.</p>
+    <div class="search-bar">
+      <input type="text" id="city-input" class="form-control" placeholder="Search city — e.g. Delhi, Mumbai, Kolkata, Bengaluru..." maxlength="100">
+      <button type="button" id="search-btn" class="btn btn-primary">
+        <span id="search-btn-text">🔍 Check AQI</span>
+      </button>
+    </div>
+    <div class="city-chips">
+      <span class="city-chips-label">Popular cities:</span>
+      <button type="button" class="city-chip" data-city="Delhi">Delhi</button>
+      <button type="button" class="city-chip" data-city="Mumbai">Mumbai</button>
+      <button type="button" class="city-chip" data-city="Kolkata">Kolkata</button>
+      <button type="button" class="city-chip" data-city="Bengaluru">Bengaluru</button>
+      <button type="button" class="city-chip" data-city="Lucknow">Lucknow</button>
+    </div>
+  </div>
+</div>
+
+<div class="container page-content">
+
+  <div id="aqi-alert" style="display:none;"></div>
+
+  <div class="grid-2" style="gap:1.5rem;">
+
+    <div class="aqi-main-card">
+      <div class="aqi-main-header">
+        <div>
+          <div class="city-name" id="display-city">Search a city to begin</div>
+          <div style="font-size:0.8rem;color:var(--text-muted);" id="last-updated"></div>
+        </div>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <span id="live-badge" style="display:none;" class="live-badge">
+            <span class="live-dot"></span> LIVE
+          </span>
+          <span id="demo-badge" style="display:none;" class="demo-badge">⚠️ DEMO DATA</span>
+        </div>
+      </div>
+      <div class="aqi-gauge-wrap">
+        <div class="aqi-gauge-container">
+          <div class="aqi-number" id="aqi-number" style="color:var(--text-muted);">--</div>
+          <div class="aqi-category-badge" id="aqi-category-badge">Enter a city above</div>
+          <p class="aqi-description" id="aqi-description">Search any city to view real-time AQI and pollutant levels.</p>
+          <div id="demo-notice-box" class="demo-notice-box" style="display:none;"></div>
+        </div>
+        <div class="aqi-meter-bar" id="aqi-meter-bar" style="display:none;">
+          <div class="aqi-meter-cursor" id="aqi-cursor"></div>
+        </div>
+        <div class="aqi-scale-labels" id="aqi-scale-labels" style="display:none;">
+          <span>0 Good</span><span>100 Mod</span><span>200 Unhealthy</span><span>300+</span><span>500</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">🔬 Pollutant Breakdown</div>
+      <div id="pollutants-container">
+        <div class="card">
+          <div class="empty-state">
+            <div class="empty-icon">🔬</div>
+            <p>Pollutant data (PM2.5, PM10, NO₂, O₃, CO) will appear here after searching a city.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="weather-row" style="display:none;margin-top:1rem;">
+        <div class="stat-row">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-temp">--</div>
+            <div class="stat-label">🌡️ Temperature (°C)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-humidity">--</div>
+            <div class="stat-label">💧 Humidity (%)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section" id="history-section" style="display:none;margin-top:1.5rem;">
+    <div class="section-title">📈 Saved AQI History</div>
+    <div class="card card-sm">
+      <div id="history-container"></div>
+    </div>
+  </div>
+
+  <div class="section" style="margin-top:1.5rem;">
+    <div class="section-title">⚡ Quick Actions</div>
+    <div class="quick-links">
+      <a href="/chatbot" class="quick-link-card">
+        <div class="ql-icon">🤖</div>
+        <div class="ql-title">AI Assistant</div>
+        <div class="ql-desc">Ask Gemini about winter smog, masks &amp; family safety</div>
+      </a>
+      <a href="/routine" class="quick-link-card">
+        <div class="ql-icon">📅</div>
+        <div class="ql-title">Daily Routine</div>
+        <div class="ql-desc">Generate an AQI-aware, time-blocked family schedule</div>
+      </a>
+      <a href="/indoor-safety" class="quick-link-card">
+        <div class="ql-icon">🛡️</div>
+        <div class="ql-title">Indoor Safety &amp; Alerts</div>
+        <div class="ql-desc">Actionable indoor air tips &amp; threshold warnings</div>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script src="/js/main.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

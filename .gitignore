@@ -1,0 +1,44 @@
+# ============================================================
+# BreatheSafe AI — .gitignore
+# ============================================================
+
+# --- Environment & Secrets (NEVER commit these) ---
+.env
+*.env
+.env.local
+.env.production
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# --- SQLite Database ---
+database/*.db
+*.db
+*.sqlite
+*.sqlite3
+
+# --- IDE & Editor Files ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Node (if any frontend tooling is added later) ---
+node_modules/
