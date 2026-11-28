@@ -2,10 +2,11 @@
  * main.js — BreatheSafe AI Global Utilities
  * Complete MVP implementation
  */
-
-const API_BASE = (
+const API_BASE = window.location.origin;
+/*const API_BASE = (
   window.location.protocol.startsWith("http") && window.location.port === "5000"
 ) ? window.location.origin : "http://localhost:5000";
+*/
 
 // ===================== SESSION MANAGEMENT =====================
 let _sessionId = localStorage.getItem("bs_session_id");
